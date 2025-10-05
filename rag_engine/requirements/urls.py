@@ -5,6 +5,7 @@ from rag_engine.requirements.views import (
     BatchRequirementValidationView,
     CsrfTokenView,
     IndividualRequirementValidationView,
+    QuestionRequirement,
     RequirementViewSet,
 )
 
@@ -22,6 +23,11 @@ urlpatterns = [
         "requirements/validate_all/",
         BatchRequirementValidationView.as_view(),
         name="validate-all-requirements",
+    ),
+    path(
+        "requirements/question/",
+        QuestionRequirement.as_view(),
+        name="question-requirements",
     ),
     path("", include(router.urls)),
 ]

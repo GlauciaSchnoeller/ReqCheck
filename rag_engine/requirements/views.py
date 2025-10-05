@@ -7,6 +7,7 @@ from rest_framework import status, viewsets
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from rag_engine.api_service.questions import ask_question
 from rag_engine.api_service.validate_requirements import (
     validate_batch,
     validate_individual,
@@ -71,3 +72,18 @@ class BatchRequirementValidationView(APIView):
         validation_results = validate_batch(list(requirements), project_id)
 
         return Response(validation_results)
+
+
+class QuestionRequirement(APIView):
+    def post(self, request):
+        user_question = request.data.get("question")
+        project_id = request.data.get("project_id")
+
+        if not user_question:
+            return Response(
+                {"error": "The 'question' field is required."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        answer = ask_question(user_question, project_id)
+        return Response({"response": answer})

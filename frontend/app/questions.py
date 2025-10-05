@@ -3,10 +3,10 @@ import requests
 from .config import BACKEND_URL
 
 
-def ask_question(question):
-    url = f"{BACKEND_URL}/requirement/ask/"
+def ask_question(question, project_id):
+    url = f"{BACKEND_URL}/requirements/question/"
     try:
-        response = requests.post(url, json={"question": question})
+        response = requests.post(url, json={"question": question, "project_id": project_id})
         if response.status_code == 200:
             return response.json().get("response", "No response.")
         return f"Error: {response.status_code}"
@@ -14,11 +14,11 @@ def ask_question(question):
         return f"Connection error: {e}"
 
 
-def ask_question_chat(history, user_input):
-    if user_input.strip() == "":
-        return history, ""
+def ask_question_chat(chat_state, question, project_id):
+    if question.strip() == "":
+        return chat_state, ""
 
-    resposta = ask_question(user_input)
+    answer = ask_question(question, project_id)
 
-    history.append((user_input, resposta))
-    return history, ""
+    chat_state.append((question, answer))
+    return chat_state, ""

@@ -8,7 +8,7 @@ from .artifacts import get_artifacts, update_requirement_wrapped
 from .business_visions import upload_pdf
 from .config import STATIC_DIR
 from .projects import load_projects, save_project
-from .questions import ask_question
+from .questions import ask_question_chat
 from .requirements import (
     add_requirement,
     delete_and_update,
@@ -92,9 +92,7 @@ def handle_delete(req_id, project_id):
 
 
 def ask_question_and_update(chat_state, question, project_id):
-    answer = ask_question(question, project_id)
-    chat_state.append(("You", question))
-    chat_state.append(("AI", answer))
+    chat_state, _ = ask_question_chat(chat_state, question, project_id)
     return chat_state, "", chat_state
 
 
